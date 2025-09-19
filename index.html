@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>BIORRITMOS PERSONALIZADOS CON LOS 4 PILARES</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f9; color: #222; }
+    h1 { color: #8B0000; }
+    h2 { color: #004d40; margin-top: 30px; }
+    .combinacion { border: 1px solid #ccc; padding: 15px; border-radius: 10px; background-color: #fff; margin-bottom: 20px; }
+    .tags { font-style: italic; color: #666; }
+    .resaltar { color: #d84315; font-weight: bold; }
+    .tabla-bazi { border-collapse: collapse; margin-top: 20px; }
+    .tabla-bazi td, .tabla-bazi th { border: 1px solid #aaa; padding: 8px; text-align: center; }
+    .tabla-bazi th { background-color: #ddd; }
+    select, input, button { padding: 10px; font-size: 1em; margin: 10px 5px 10px 0; border-radius: 5px; border: none; cursor: pointer; }
+    label { display: block; margin-top: 10px; }
+    #interpretar-btn { background-color: #8B0000; color: white; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>BIORRITMOS PERSONALIZADOS CON LOS 4 PILARES<br>POR PREDICCIONESX JOSERRA<br>PSICOASTRÓLOGO JOSERRA ALONSO<br>WHATSAPP 7441953998</h1>
+
+  <h2>Introduce tus porcentajes de los 5 Elementos</h2>
+  <label>Madera: <input type="number" id="madera" value="20" min="0" max="100">%</label>
+  <label>Fuego: <input type="number" id="fuego" value="33" min="0" max="100">%</label>
+  <label>Tierra: <input type="number" id="tierra" value="20" min="0" max="100">%</label>
+  <label>Metal: <input type="number" id="metal" value="20" min="0" max="100">%</label>
+  <label>Agua: <input type="number" id="agua" value="7" min="0" max="100">%</label>
+
+  <button onclick="actualizarTabla()">Actualizar tabla de elementos</button>
+
+  <p>Selecciona una combinación de biorritmos:</p>
+  <select id="selector">
+    <option value="">-- Elige una combinación --</option>
+    <option value="optimo">A. Día óptimo (todo alto)</option>
+    <option value="femalto_inalto">B. Físico y emocional altos, intelectual bajo</option>
+    <option value="femalto_ebajo">C. Físico e intelectual altos, emocional bajo</option>
+    <option value="femalto_fbajo">D. Intelectual y emocional altos, físico bajo</option>
+    <option value="faltomedio">E. Físico alto, emocional descendente, intelectual medio</option>
+    <option value="faltobajo">F. Físico descendente, emocional alto, intelectual bajo</option>
+    <option value="valle">G. Todos en negativo / valle</option>
+    <option value="intermedia1">H1. Emocional alto, físico medio, intelectual neutro</option>
+    <option value="intermedia2">H2. Intelectual alto, físico neutro, emocional descendente</option>
+    <option value="cruces">I. Día de cruces de fase</option>
+  </select>
+
+  <button id="interpretar-btn" onclick="interpretar()">🧠 Calcular Interpretación</button>
+
+  <table class="tabla-bazi" id="tabla-elementos">
+    <tr><th>Elemento</th><th>Porcentaje</th></tr>
+    <tr><td>Madera</td><td>20%</td></tr>
+    <tr><td>Fuego</td><td>33%</td></tr>
+    <tr><td>Tierra</td><td>20%</td></tr>
+    <tr><td>Metal</td><td>20%</td></tr>
+    <tr><td>Agua</td><td>7%</td></tr>
+  </table>
+
+  <div id="resultado" class="combinacion"></div>
+
+  <script>
+    function actualizarTabla() {
+      const elementos = ["Madera", "Fuego", "Tierra", "Metal", "Agua"];
+      let tabla = "<tr><th>Elemento</th><th>Porcentaje</th></tr>";
+      elementos.forEach(e => {
+        let val = document.getElementById(e.toLowerCase()).value;
+        tabla += `<tr><td>${e}</td><td>${val}%</td></tr>`;
+      });
+      document.getElementById("tabla-elementos").innerHTML = tabla;
+    }
+
+    function interpretar() {
+      const valor = document.getElementById("selector").value;
+      const data = {
+        optimo: "🔆 Día excelente: alto rendimiento físico, emocional e intelectual.",
+        femalto_inalto: "💪🧡 Energía física y emocional altas, pero mente lenta. Enfócate en lo corporal y afectivo.",
+        femalto_ebajo: "🔥🧠 Buena acción y mente, pero evita decisiones emocionales. Agua baja influye.",
+        femalto_fbajo: "🎨🧘 Buen momento para introspección, arte y emociones. El cuerpo pide descanso.",
+        faltomedio: "🏃⚠️ Emoción en descenso, energía física útil. Mente algo neutra.",
+        faltobajo: "😌🎭 Emoción y creatividad, pero cuerpo cansado. Nada exigente hoy.",
+        valle: "🌑 Día para descansar: todos los ritmos bajos. Cuidarte es la prioridad.",
+        intermedia1: "🤝 Emoción alta, energía física intermedia. Buena conexión interpersonal.",
+        intermedia2: "📚 Día mental, pero emociones inestables. Atención al autocuidado emocional.",
+        cruces: "⚖️ Día de cambio energético. Observa sin reaccionar. Ideal para meditar."
+      };
+      document.getElementById("resultado").innerHTML = `<p>${data[valor] || "Selecciona una combinación válida para interpretar."}</p>`;
+    }
+  </script>
+</body>
+</html>
